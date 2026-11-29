@@ -108,13 +108,13 @@ function applyShot(name) {
     Game.introText = '';
     Game.lit = true;
     Game.winner = Game.p1;
-    Game.p1.x = 560; Game.p1.y = GROUND_Y; Game.p1.facing = 1;
+    Game.p1.x = 400; Game.p1.y = GROUND_Y; Game.p1.facing = 1;
     Game.p1.state = STATE.WIN; Game.p1.stateFrame = 10;
-    Game.p2.x = 820; Game.p2.y = GROUND_Y; Game.p2.facing = -1;
+    Game.p2.x = 980; Game.p2.y = GROUND_Y; Game.p2.facing = -1;
     Game.p2.state = STATE.KO; Game.p2.stateFrame = 10;
     Game.banner = { text: 'K.O.!', sub: 'ASH KADE TAKES ROUND 3', until: 999999 };
-    spawnSparks(820, 520, '#ff5a2a', 10, 1);
-    spawnRing(820, GROUND_Y, '#ff5a2a');
+    spawnSparks(980, 520, '#ff5a2a', 10, 1);
+    spawnRing(980, GROUND_Y, '#ff5a2a');
     Game.frame = 240;
     return;
   }

@@ -121,7 +121,7 @@ function drawFx(ctx) {
 
 function limb(ctx, x1, y1, x2, y2, w, color) {
   ctx.strokeStyle = color;
-  ctx.lineWidth = w;
+  ctx.lineWidth = w + 2; // limbs read as solid at screenshot size
   ctx.lineCap = 'round';
   ctx.beginPath();
   ctx.moveTo(x1, y1);
@@ -188,7 +188,7 @@ function drawFighter(ctx, f, frame) {
   }
 
   // Torso: a broad coat for Ash, a lean tunic for Mara.
-  const torsoW = f.id === 'ash' ? 46 : 34;
+  const torsoW = f.id === 'ash' ? 50 : 38;
   ctx.fillStyle = f.id === 'ash' ? '#5a3a22' : '#0f5f5a';
   ctx.strokeStyle = 'rgba(0,0,0,0.35)';
   ctx.lineWidth = 2;

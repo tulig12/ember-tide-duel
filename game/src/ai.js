@@ -31,7 +31,7 @@ class CPU {
     const dist = Math.abs(foe.x - me.x);
     const toward = foe.x > me.x ? 1 : -1;
     const hard = this.difficulty === 'hard';
-    const r = rng.next;
+    const r = () => rng.next();
     const p = this.plan;
     p.move = 0; p.down = false;
 

@@ -3,7 +3,7 @@
 // /output/dossier.json with buildDossier from vendor/makefun-game.ts.
 // Node standard library only. Deterministic: two runs write byte-identical
 // output (sorted file order, no timestamps anywhere in the output).
-import { cp, mkdir, readdir, stat } from 'node:fs/promises';
+import { cp, mkdir, readdir, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -45,12 +45,14 @@ async function main() {
     // screenshots/ is optional at build time; the gate counts what is there.
   }
 
-  await buildDossier(outDir, {
+  // buildDossier returns the dossier bytes; write them to dossier.json.
+  const dossier = await buildDossier(outDir, {
     text_max_bytes: 163840,
     screenshots: { max: 4, max_bytes: 262144 },
     game_max_files: 993,
     game_max_bytes: 50331648,
   });
+  await writeFile(join(outDir, 'dossier.json'), dossier);
 }
 
 main().catch((err) => {

@@ -429,7 +429,7 @@ const Game = {
       bannerText(ctx, this.introText, 320, this.introText === 'FIGHT!' ? 84 : 64,
         this.introText === 'FIGHT!' ? '#ffd94a' : '#fff2dd');
     }
-    if (this.banner && this.frame < this.banner.until) {
+    if (this.banner && this.frame < this.banner.until && this.mode !== 'matchEnd') {
       bannerText(ctx, this.banner.text, 300, 96, '#ff4a3c');
       ctx.font = '800 26px Arial, sans-serif';
       ctx.textAlign = 'center';
@@ -440,6 +440,10 @@ const Game = {
     if (this.mode === 'matchEnd' && this.winner) {
       ctx.fillStyle = 'rgba(8, 10, 24, 0.35)';
       ctx.fillRect(0, 0, CV_W, CV_H);
+      // The K.O. banner sits above the winner line, never on top of it.
+      if (this.banner && this.banner.text === 'K.O.!' && this.frame < this.banner.until) {
+        bannerText(ctx, 'K.O.!', 175, 84, '#ff4a3c');
+      }
       bannerText(ctx, WINNER_LINES[this.winner.id], 250, 56, '#ffd94a');
       ctx.font = '400 20px Arial, sans-serif';
       ctx.textAlign = 'center';
